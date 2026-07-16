@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   LAYER 2: THEME LAYER (DESIGN TOKENS)
+   ========================================================= */
+@layer base {
+  :root {
+    --background: 216 33% 98%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    /* Canonical Brand Primary (#0070C0) */
+    --primary: 205 100% 37.6%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 205 100% 30%;
+    --primary-soft: 212 100% 97%;
+    --primary-muted: 210 100% 90%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 205 100% 37.6%; 
+    --radius: 1rem;
+    --cyan-500: #339af0;
+  }
+}
+
+/* =========================================================
+   LAYER 1: BASE LAYER
+   ========================================================= */
+@layer base {
+  * {
+    @apply border-border box-border;
+  }
+
+  html, body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+  }
+}
+
+/* =========================================================
+   LAYER 3: COMPONENTS LAYER 
+   ========================================================= */
+@layer components {
+  /* Extracted Scrollbar Patterns */
+  .nifo-scrollbar::-webkit-scrollbar { width: 6px; }
+  .nifo-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .nifo-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+  .nifo-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+  /* UI Component Effects */
+  .nifo-shimmer {
+    height: 200px;
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-xl;
+  }
+
+  /* NIFO-Fe Prompt Container (Chatbot UI) */
+  .nifo-chat-container {
+    height: calc(100vh - 200px);
+    overflow-y: auto;
+    scrollbar-width: auto;
+  }
+  .nifo-chat-container::-webkit-scrollbar { width: 8px; }
+  .nifo-chat-container::-webkit-scrollbar-thumb { background: #bbb; border-radius: 6px; }
+  .nifo-chat-container::-webkit-scrollbar-track { background: #f1f1f1; }
+
+  /* Swiper Animations */
+  .nifo-swiper-slide {
+    @apply scale-90 opacity-70 transition-transform duration-300 ease-in-out;
+  }
+  .nifo-swiper-slide-active {
+    @apply scale-110 opacity-100 z-10;
+  }
+}
+
+/* =========================================================
+   LAYER 4: UTILITIES LAYER
+   ========================================================= */
+@layer utilities {
+  .scrollbar-hide { overflow: auto; }
+  .scrollbar-no-buttons::-webkit-scrollbar-button { display: none !important; }
+  body.lock-scroll { overflow: hidden; position: fixed; width: 100%; }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@nifo/shared-ui",
+  "version": "1.0.0",
+  "description": "NIFO Shared Design System Foundation",
+  "main": "src/index.ts",
+  "files": [
+    "src",
+    "tailwind.config.ts",
+    "postcss.config.js"
+  ],
+  "peerDependencies": {
+    "tailwindcss": "^3.0.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.5.4",
+    "postcss": "^8.5.19",
+    "tailwind-scrollbar": "^4.0.2",
+    "tailwindcss": "^4.3.3",
+    "tailwindcss-animate": "^1.0.7",
+    "typescript": "^7.0.2"
+  }
+}
